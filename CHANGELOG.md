@@ -32,4 +32,4 @@ Erste Veröffentlichung.
   EMI-bedingte Aussetzer.
 - Deutsche und englische Übersetzungen.
 
-[0.1.0]: https://github.com/asinteractive/heizstab/releases/tag/v0.1.0
+[0.1.0]: https://github.com/AWSb24/heizstab/releases/tag/v0.1.0

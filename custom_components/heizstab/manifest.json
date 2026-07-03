@@ -3,9 +3,9 @@
   "name": "Heizstab (ATV320 Modbus)",
   "version": "0.1.0",
   "config_flow": true,
-  "documentation": "https://github.com/asinteractive/heizstab",
-  "issue_tracker": "https://github.com/asinteractive/heizstab/issues",
-  "codeowners": ["@asinteractive"],
+  "documentation": "https://github.com/AWSb24/heizstab",
+  "issue_tracker": "https://github.com/AWSb24/heizstab/issues",
+  "codeowners": ["@AWSb24"],
   "iot_class": "local_polling",
   "integration_type": "device",
   "requirements": ["pymodbus>=3.6.0"]
