@@ -1,0 +1,85 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Heizstab (Frequenzumrichter ATV320)",
+        "description": "Verbindung zum Frequenzumrichter des Heizstabs per Modbus TCP einrichten.",
+        "data": {
+          "name": "Name",
+          "host": "IP-Adresse",
+          "port": "Port",
+          "unit_id": "Unit-ID",
+          "max_power": "Maximalleistung Heizstab (W)",
+          "timeout": "Timeout (s)",
+          "reconnect_timeout": "Reconnect-Timeout (s)"
+        },
+        "data_description": {
+          "max_power": "Leistung des Heizstabs bei 100 % (entspricht 100 Hz).",
+          "timeout": "Antwort-Timeout der Modbus-Verbindung.",
+          "reconnect_timeout": "Wartezeit vor erneutem Verbindungsaufbau."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum Frequenzumrichter nicht möglich. Bitte IP-Adresse, Port und Unit-ID prüfen."
+    },
+    "abort": {
+      "already_configured": "Dieser Frequenzumrichter ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Heizstab-Einstellungen",
+        "description": "Abfrageintervall muss kleiner als der FU-Timeout (TTO, 30 s) sein. Die Leistung wird per Vorsteuerung gestellt (kein Schwingen). „Frequenz bei Maximalleistung\" ist der Kalibrierwert: so einstellen, dass eine vorgegebene Soll-Leistung real (Smart Meter minus Grundlast) erreicht wird – Formel: f_max_neu = f_max × √(Soll / real). „Spannung bei Maximalleistung\" beeinflusst nur die angezeigte Ist-Leistung.",
+        "data": {
+          "scan_interval": "Abfrageintervall (s)",
+          "max_power": "Maximalleistung Heizstab (W)",
+          "freq_at_max_power": "Frequenz bei Maximalleistung (Hz)",
+          "voltage_at_max_power": "Spannung bei Maximalleistung (V)",
+          "timeout": "Timeout (s)",
+          "reconnect_timeout": "Reconnect-Timeout (s)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "actual_power": { "name": "Ist-Leistung" },
+      "heater_voltage": { "name": "Spannung Heizstab" },
+      "frequency": { "name": "Ausgangsfrequenz" },
+      "mains_voltage": { "name": "Netzspannung" },
+      "setpoint_hz": { "name": "Soll-Frequenz" },
+      "thermal_state": { "name": "Thermischer Zustand FU" }
+    },
+    "binary_sensor": {
+      "heating": { "name": "Heizt" },
+      "fault": { "name": "Störung" },
+      "ready": {
+        "name": "Einschaltbereit",
+        "state": { "off": "Nicht bereit", "on": "Bereit" }
+      },
+      "switched_on": {
+        "name": "Eingeschaltet",
+        "state": { "off": "Aus", "on": "Ein" }
+      },
+      "switch_on_inhibit": { "name": "Einschaltsperre" }
+    },
+    "number": {
+      "soll_leistung": { "name": "Soll-Leistung" }
+    },
+    "select": {
+      "betriebsart": {
+        "name": "Betriebsart",
+        "state": {
+          "aus": "Aus",
+          "manuell": "Manuell",
+          "automatik": "Automatik"
+        }
+      }
+    },
+    "button": {
+      "fehler_quittieren": { "name": "Fehler quittieren" }
+    }
+  }
+}

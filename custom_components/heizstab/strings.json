@@ -1,0 +1,85 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Heating element (ATV320 drive)",
+        "description": "Set up the Modbus TCP connection to the heating element's frequency converter.",
+        "data": {
+          "name": "Name",
+          "host": "IP address",
+          "port": "Port",
+          "unit_id": "Unit ID",
+          "max_power": "Maximum heater power (W)",
+          "timeout": "Timeout (s)",
+          "reconnect_timeout": "Reconnect timeout (s)"
+        },
+        "data_description": {
+          "max_power": "Heater power at 100 % (corresponds to 100 Hz).",
+          "timeout": "Response timeout of the Modbus connection.",
+          "reconnect_timeout": "Delay before attempting to reconnect."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the frequency converter. Please check IP address, port and unit ID."
+    },
+    "abort": {
+      "already_configured": "This frequency converter is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Heating element settings",
+        "description": "Scan interval must be smaller than the drive timeout (TTO, 30 s). Power is set via feed-forward (no oscillation). 'Frequency at maximum power' is the calibration value: set it so a given power setpoint is reached in reality (smart meter minus base load) - formula: f_max_new = f_max × √(setpoint / real). 'Voltage at maximum power' only affects the displayed actual power.",
+        "data": {
+          "scan_interval": "Scan interval (s)",
+          "max_power": "Maximum heater power (W)",
+          "freq_at_max_power": "Frequency at maximum power (Hz)",
+          "voltage_at_max_power": "Voltage at maximum power (V)",
+          "timeout": "Timeout (s)",
+          "reconnect_timeout": "Reconnect timeout (s)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "actual_power": { "name": "Actual power" },
+      "heater_voltage": { "name": "Heater voltage" },
+      "frequency": { "name": "Output frequency" },
+      "mains_voltage": { "name": "Mains voltage" },
+      "setpoint_hz": { "name": "Setpoint frequency" },
+      "thermal_state": { "name": "Drive thermal state" }
+    },
+    "binary_sensor": {
+      "heating": { "name": "Heating" },
+      "fault": { "name": "Fault" },
+      "ready": {
+        "name": "Ready to switch on",
+        "state": { "off": "Not ready", "on": "Ready" }
+      },
+      "switched_on": {
+        "name": "Switched on",
+        "state": { "off": "Off", "on": "On" }
+      },
+      "switch_on_inhibit": { "name": "Switch-on inhibit" }
+    },
+    "number": {
+      "soll_leistung": { "name": "Power setpoint" }
+    },
+    "select": {
+      "betriebsart": {
+        "name": "Operating mode",
+        "state": {
+          "aus": "Off",
+          "manuell": "Manual",
+          "automatik": "Automatic"
+        }
+      }
+    },
+    "button": {
+      "fehler_quittieren": { "name": "Reset fault" }
+    }
+  }
+}
